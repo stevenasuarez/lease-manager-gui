@@ -21,3 +21,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Playwright (npm run test:form)
+/screenshots
+/test-results
+/playwright-report

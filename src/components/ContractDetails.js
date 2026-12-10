@@ -5,7 +5,7 @@ import "./ContractDetails.css"
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
 
-const monthToNumber = (month) => {
+export const monthToNumber = (month) => {
   const months = {
     ENERO: 1,
     FEBRERO: 2,
@@ -23,7 +23,7 @@ const monthToNumber = (month) => {
   return months[month.toUpperCase()] || 1; // Default a enero si no encuentra el mes
 };
 
-const parseDate = (day, month, year) => {
+export const parseDate = (day, month, year) => {
   const monthNumber = monthToNumber(month);
   return new Date(year, monthNumber - 1, day); // Restamos 1 porque los meses en Date van de 0 a 11
 };
