@@ -340,8 +340,10 @@ function CreateContractForm() {
             </div>
 
             {/* Continúa agregando inputs para cada campo */}
-            <button type="submit">Crear Contrato</button>
-            <button type="button" onClick={handleBackClick}>Volver</button>
+            <div className="button-row">
+                <button type="button" className="btn btn-secondary" onClick={handleBackClick}>Volver</button>
+                <button type="submit" className="btn btn-primary">Crear Contrato</button>
+            </div>
         </form>
     );
 }

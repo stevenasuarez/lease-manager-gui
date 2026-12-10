@@ -1,0 +1,81 @@
+/* ==== BOTONES COMPARTIDOS ====
+   Úsalos con className, por ejemplo: className="btn btn-primary".
+   - btn-primary:   acción principal (Crear, Guardar, Actualizar)
+   - btn-secondary: acción secundaria (Volver, Cancelar, Abrir detalle)
+   - btn-danger:    acción de riesgo (Terminar contrato)
+   - btn-sm:        tamaño pequeño (botones dentro de la tabla)
+   - button-row:    fila de botones: "Volver" a la izquierda, la acción principal a la derecha
+*/
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #9FA8DA;
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: #1A237E;
+  border-color: #1A237E;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #0D47A1;
+  border-color: #0D47A1;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  border-color: #1A237E;
+  color: #1A237E;
+}
+
+.btn-secondary:hover {
+  background-color: #E8EAF6;
+}
+
+.btn-danger {
+  background-color: #ffffff;
+  border-color: #C62828;
+  color: #C62828;
+}
+
+.btn-danger:hover {
+  background-color: #C62828;
+  color: #ffffff;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.875rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.button-row-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

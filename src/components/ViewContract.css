@@ -65,15 +65,3 @@
   display: flex;
   gap: 10px; /* Espacio entre botones */
 }
-
-.detailButton, .terminateButton {
-  padding: 5px 10px; /* Reducir el tamaño del botón */
-  font-size: 0.8rem; /* Reducir el tamaño de la fuente */
-  border: 1px solid #ddd;
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-.detailButton:hover, .terminateButton:hover {
-  background-color: #8a8181;
-}
