@@ -1,3 +1,28 @@
+# Lease Manager GUI
+
+Interfaz web para crear y administrar contratos de arrendamiento. Ver
+[CLAUDE.md](CLAUDE.md) para cómo correr el proyecto y el flujo de trabajo.
+
+## Pruebas
+
+| Comando | Qué hace |
+|---|---|
+| `npm test` | Pruebas unitarias (Jest + React Testing Library). No necesita el backend. |
+| `npm run test:form` | Abre el formulario "Crear contrato" en Chrome, llena todos los campos, verifica los valores y guarda capturas en `screenshots/`. No necesita el backend. |
+
+La primera vez en un equipo, antes de `npm run test:form`:
+
+```
+npm install
+npx playwright install chromium
+```
+
+Las capturas quedan en `screenshots/1-formulario-vacio.png` y
+`screenshots/2-formulario-lleno.png`. El reporte HTML se abre con
+`npx playwright show-report`.
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

@@ -17,6 +17,7 @@ The web UI for creating and managing lease contracts for tenants.
 |-------------|-----------------------------------------------------------|
 | `npm start` | Starts the dev server on http://localhost:3000 with hot reload. |
 | `npm test`  | Runs the unit tests (Jest + React Testing Library) in watch mode. Press `a` to run all, `q` to quit. No backend needed: tests mock `fetch`. |
+| `npm run test:form` | Opens the "Crear contrato" form in a headless Chrome (Playwright), fills every field, checks the values and saves screenshots to `screenshots/`. Starts `npm start` itself if it is not running. No backend needed. First time only: `npx playwright install chromium`. |
 
 First time on a machine, run `npm install` once before `npm start`.
 
@@ -27,6 +28,11 @@ be undone).
 Tests live next to the code they test, named `*.test.js` (e.g.
 `src/components/ViewContracts.test.js`). For a single non-watch run, as in CI:
 `CI=true npm test` (Windows PowerShell: `$env:CI="true"; npm test`).
+
+Browser tests (Playwright) live in `e2e/`, named `*.spec.js`; config in
+`playwright.config.js`. Screenshots go to `screenshots/` and the HTML report to
+`playwright-report/` (open with `npx playwright show-report`); both are
+git-ignored.
 
 ## How to run the app
 
