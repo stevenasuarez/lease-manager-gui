@@ -280,16 +280,17 @@ const ContractDetail = () => {
         </>
       )}
 
-      {isEditing ? (
-        <>
-          <button onClick={handleSaveChanges}>Guardar cambios</button> {/* Nuevo botón */}
-          <button onClick={() => setIsEditing(false)}>Cancelar</button>
-        </>
-      ) : (
-        <button onClick={() => setIsEditing(true)}>Actualizar</button> // Botón para habilitar la edición
-      )}
-
-      <button type="button" onClick={handleBackClick}>Volver</button>
+      <div className="button-row">
+        <button type="button" className="btn btn-secondary" onClick={handleBackClick}>Volver</button>
+        {isEditing ? (
+          <div className="button-row-group">
+            <button className="btn btn-secondary" onClick={() => setIsEditing(false)}>Cancelar</button>
+            <button className="btn btn-primary" onClick={handleSaveChanges}>Guardar cambios</button>
+          </div>
+        ) : (
+          <button className="btn btn-primary" onClick={() => setIsEditing(true)}>Actualizar</button>
+        )}
+      </div>
     </div>
   );
 };

@@ -103,9 +103,9 @@ const ViewContracts = () => {
                 {/* Agrega más información aquí si es necesario */}
               </ul>
               <div className="buttonGroup">
-                <button className="detailButton" onClick={() => handleOpenDetail(item.id)}>Abrir Detalle</button>
+                <button className="btn btn-secondary btn-sm" onClick={() => handleOpenDetail(item.id)}>Abrir Detalle</button>
                 {item.isActive && (
-                <button className="terminateButton" onClick={() => handleTerminateContract(item.id)}>Terminar Contrato</button>
+                <button className="btn btn-danger btn-sm" onClick={() => handleTerminateContract(item.id)}>Terminar Contrato</button>
               )}
               </div>
             </td>
@@ -162,7 +162,9 @@ const ViewContracts = () => {
         rowOptions={ROW_OPTIONS}
         //layout={{ custom: true, horizontalScroll: true }}
       />
-      <button type="button" onClick={handleBackClick}>Volver</button>
+      <div className="button-row">
+        <button type="button" className="btn btn-secondary" onClick={handleBackClick}>Volver</button>
+      </div>
     </div>
   );
 };
