@@ -4,7 +4,7 @@
    - btn-secondary: acción secundaria (Volver, Cancelar, Abrir detalle)
    - btn-danger:    acción de riesgo (Terminar contrato)
    - btn-sm:        tamaño pequeño (botones dentro de la tabla)
-   - button-row:    fila de botones: "Volver" a la izquierda, la acción principal a la derecha
+   - button-row:    fila de botones centrada: "Volver" primero, luego la acción principal
 */
 
 .btn {
@@ -68,14 +68,14 @@
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .button-row-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
