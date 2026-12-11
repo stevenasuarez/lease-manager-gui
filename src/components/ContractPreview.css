@@ -1,0 +1,59 @@
+/* ==== VENTANA DE VISTA PREVIA DEL CONTRATO ==== */
+
+.contract-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.contract-preview-modal {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.contract-preview-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.contract-preview-header h3 {
+  margin: 0;
+  color: #1A237E;
+}
+
+/* Solo el documento se desplaza; encabezado y botones quedan fijos. */
+.contract-preview-body {
+  flex: 1;
+  min-height: 200px;
+  overflow-y: auto;
+  background-color: #e0e0e0;
+}
+
+.contract-preview-status {
+  margin: 20px;
+  text-align: center;
+  color: #333333;
+}
+
+.contract-preview-error {
+  color: #C62828;
+}
+
+.contract-preview-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid #dddddd;
+}
