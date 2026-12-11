@@ -4,6 +4,12 @@ import { formatNumberWithDots } from '../utils/utils';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useNavigate } from 'react-router-dom';
+import ContractPreview from './ContractPreview';
+import {
+    getContractIdFromLocation,
+    fetchContractDocument,
+    downloadContractDocument,
+} from '../utils/contractDocument';
 
 function CreateContractForm() {
     const [formData, setFormData] = useState({
@@ -30,6 +36,11 @@ function CreateContractForm() {
 
     const [apartments, setApartments] = useState([]);
 
+    // Mensaje de éxito que se muestra en la página después de crear el contrato.
+    const [successInfo, setSuccessInfo] = useState(null);
+    const [showPreview, setShowPreview] = useState(false);
+    const [downloadError, setDownloadError] = useState('');
+
     useEffect(() => {
         const fetchApartments = async () => {
             try {
@@ -54,6 +65,8 @@ function CreateContractForm() {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
+        setSuccessInfo(null);
+        setDownloadError('');
     
         let flatNumberOnly = formData.flatNumber;
         if (formData.flatNumber && formData.flatNumber.includes("Apto:")) {
@@ -106,8 +119,17 @@ function CreateContractForm() {
     
             const responseMessage = await response.text();
     
-            // Mostrar alerta con el mensaje del backend y resumen del contrato
-            alert(`✅ ${responseMessage}\n\n📜 Resumen del Contrato:\n👤 Inquilino: ${formData.tenantName}\n🏠 Apartamento: ${flatNumberOnly}\n💰 Canon de arrendamiento: ${rentalFeeWithSuffix}`);
+            // El id del contrato se toma solo del encabezado Location (ej. "/contracts/44/document").
+            const contractId = getContractIdFromLocation(response.headers.get('Location'));
+
+            // Mostrar en la página el mensaje del backend y resumen del contrato
+            setSuccessInfo({
+                message: responseMessage,
+                tenantName: formData.tenantName,
+                flatNumber: flatNumberOnly,
+                rentalFee: rentalFeeWithSuffix,
+                contractId,
+            });
     
             // **Resetea el formulario después de crear el contrato**
             setFormData({
@@ -138,6 +160,17 @@ function CreateContractForm() {
         }
     };
   
+    const handleDownloadClick = async () => {
+        setDownloadError('');
+        try {
+            const blob = await fetchContractDocument(successInfo.contractId);
+            downloadContractDocument(blob, successInfo.contractId);
+        } catch (error) {
+            console.error('Error al descargar el contrato:', error);
+            setDownloadError(error.message);
+        }
+    };
+
     return (
         <form onSubmit={handleSubmit}>
             <div className='tenant-section-card'>
@@ -340,6 +373,39 @@ function CreateContractForm() {
             </div>
 
             {/* Continúa agregando inputs para cada campo */}
+            {successInfo && (
+                <div className="contract-success" role="status">
+                    <button
+                        type="button"
+                        className="contract-success-close"
+                        aria-label="Cerrar mensaje"
+                        onClick={() => setSuccessInfo(null)}
+                    >
+                        ✕
+                    </button>
+                    <h3>✅ {successInfo.message}</h3>
+                    <ul>
+                        <li><strong>📜 Resumen del Contrato:</strong></li>
+                        <li>👤 Inquilino: {successInfo.tenantName}</li>
+                        <li>🏠 Apartamento: {successInfo.flatNumber}</li>
+                        <li>💰 Canon de arrendamiento: {successInfo.rentalFee}</li>
+                    </ul>
+                    {successInfo.contractId && (
+                        <div className="contract-success-actions">
+                            <button type="button" className="btn btn-primary" onClick={() => setShowPreview(true)}>
+                                Ver contrato
+                            </button>
+                            <button type="button" className="btn btn-secondary" onClick={handleDownloadClick}>
+                                Descargar
+                            </button>
+                        </div>
+                    )}
+                    {downloadError && <p className="contract-success-error">❌ {downloadError}</p>}
+                </div>
+            )}
+            {showPreview && successInfo && successInfo.contractId && (
+                <ContractPreview contractId={successInfo.contractId} onClose={() => setShowPreview(false)} />
+            )}
             <div className="button-row">
                 <button type="button" className="btn btn-secondary" onClick={handleBackClick}>Volver</button>
                 <button type="submit" className="btn btn-primary">Crear Contrato</button>

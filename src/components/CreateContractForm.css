@@ -180,3 +180,47 @@ select {
   border: none;
   outline: none;
 }
+
+/* ==== MENSAJE DE ÉXITO AL CREAR CONTRATO ==== */
+
+.contract-success {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  border: 2px solid #2E7D32;
+  border-radius: 12px;
+  background-color: #E8F5E9;
+}
+
+.contract-success h3 {
+  margin: 0 0 10px;
+  color: #1B5E20;
+}
+
+.contract-success ul {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  line-height: 1.7;
+}
+
+.contract-success-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  color: #555555;
+  cursor: pointer;
+}
+
+.contract-success-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.contract-success-error {
+  margin: 12px 0 0;
+  color: #C62828;
+}
