@@ -36,7 +36,7 @@ test('crear contrato muestra "Ver contrato" y la vista previa del documento', as
   // Mensaje de éxito en la página (ya no es una alerta del navegador).
   const mensaje = page.getByRole('status');
   await expect(mensaje).toContainText('Contrato generado con éxito');
-  await expect(mensaje).toContainText('Inquilino: Ana Gómez');
+  await expect(mensaje).toContainText('Inquilino: ANA GÓMEZ');
   await expect(mensaje).toContainText('Apartamento: 101');
   await expect(mensaje).toContainText('NOVECIENTOS MIL PESOS');
   await mensaje.scrollIntoViewIfNeeded();

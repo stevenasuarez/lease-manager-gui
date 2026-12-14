@@ -50,7 +50,7 @@ test('muestra el mensaje de éxito en la página con el resumen y "Ver contrato"
     mockBackend();
     await crearContrato();
 
-    expect(screen.getByText('👤 Inquilino: Ana Gómez')).toBeInTheDocument();
+    expect(screen.getByText('👤 Inquilino: ANA GÓMEZ')).toBeInTheDocument();
     expect(screen.getByText('💰 Canon de arrendamiento: NOVECIENTOS MIL PESOS')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Ver contrato' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Descargar' })).toBeInTheDocument();
@@ -88,4 +88,52 @@ test('sin encabezado Location no ofrece "Ver contrato"', async () => {
 
     expect(screen.queryByRole('button', { name: 'Ver contrato' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Descargar' })).not.toBeInTheDocument();
+});
+
+test('los campos de texto se guardan y se envían en MAYÚSCULAS', async () => {
+    mockBackend();
+    render(
+        <MemoryRouter>
+            <CreateContractForm />
+        </MemoryRouter>
+    );
+    fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'ana gómez' } });
+    fireEvent.change(screen.getByLabelText('Lugar expedición documento'), { target: { value: 'bogotá' } });
+    fireEvent.change(screen.getByLabelText('Banco'), { target: { value: 'banco de bogotá' } });
+    fireEvent.change(screen.getByLabelText(/Canon en letras/), { target: { value: 'novecientos' } });
+
+    expect(screen.getByLabelText('Nombre')).toHaveValue('ANA GÓMEZ');
+    expect(screen.getByLabelText('Lugar expedición documento')).toHaveValue('BOGOTÁ');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Crear Contrato' }));
+    await screen.findByText('✅ Contrato generado con éxito');
+
+    const [, options] = globalThis.fetch.mock.calls.find(([url]) => url.endsWith('/contracts'));
+    const body = JSON.parse(options.body);
+    expect(body.tenant.name).toBe('ANA GÓMEZ');
+    expect(body.tenant.idIssuePlace).toBe('BOGOTÁ');
+    expect(body.bankName).toBe('BANCO DE BOGOTÁ');
+    expect(body.rentalFee).toBe('NOVECIENTOS MIL PESOS');
+});
+
+test('los campos numéricos solo aceptan números', () => {
+    mockBackend();
+    render(
+        <MemoryRouter>
+            <CreateContractForm />
+        </MemoryRouter>
+    );
+    const escribir = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+    escribir('Duración contrato (En número)', '12 meses');
+    escribir('Canon en números', '$900.000 pesos');
+    escribir('Día de pago', 'día 5');
+    escribir('Día máximo de pago', '1o');
+    escribir('# Inquilinos', 'dos 2');
+
+    expect(screen.getByLabelText('Duración contrato (En número)')).toHaveValue('12');
+    expect(screen.getByLabelText('Canon en números')).toHaveValue('900.000');
+    expect(screen.getByLabelText('Día de pago')).toHaveValue('5');
+    expect(screen.getByLabelText('Día máximo de pago')).toHaveValue('1');
+    expect(screen.getByLabelText('# Inquilinos')).toHaveValue('2');
 });
