@@ -1,4 +1,5 @@
 // Ayudas para obtener el documento (.docx) de un contrato desde el backend.
+import { API_URL } from '../config';
 
 // Toma el id del contrato del encabezado Location que devuelve POST /contracts,
 // por ejemplo "/contracts/44/document" -> "44".
@@ -14,7 +15,7 @@ export const getContractIdFromLocation = (location) => {
 // Descarga el .docx del contrato como Blob.
 // Si el backend responde con error (por ejemplo 404), lanza un Error con su mensaje.
 export const fetchContractDocument = async (contractId) => {
-    const response = await fetch(`http://localhost:8080/contracts/${contractId}/document`);
+    const response = await fetch(`${API_URL}/contracts/${contractId}/document`);
 
     if (!response.ok) {
         let message = 'No se pudo obtener el documento del contrato';

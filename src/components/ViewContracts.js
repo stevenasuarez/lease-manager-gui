@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ContractPreview from './ContractPreview';
 import "./ViewContract.css"
+import { API_URL } from '../config';
 
 // Pestañas para filtrar por estado del contrato (isActive).
 const TABS = [
@@ -48,7 +49,7 @@ const ViewContracts = () => {
 
   const fetchContracts = async () => {
     try {
-      const response = await fetch('http://localhost:8080/details');
+      const response = await fetch(`${API_URL}/details`);
       const data = await response.json();
       setContracts(Array.isArray(data) ? data : []);
     } catch (error) {
@@ -68,7 +69,7 @@ const ViewContracts = () => {
     setExtraDetail(null);
     (async () => {
       try {
-        const response = await fetch(`http://localhost:8080/contractDetails/${selected.id}`);
+        const response = await fetch(`${API_URL}/contractDetails/${selected.id}`);
         const data = await response.json();
         if (!cancelled) setExtraDetail(data);
       } catch (error) {
@@ -95,7 +96,7 @@ const ViewContracts = () => {
     const contract = selected;
     setTerminating(true);
     try {
-      const response = await fetch(`http://localhost:8080/contracts/${contract.id}`, { method: 'DELETE' });
+      const response = await fetch(`${API_URL}/contracts/${contract.id}`, { method: 'DELETE' });
       if (response && response.ok === false) {
         throw new Error(`HTTP ${response.status}`);
       }

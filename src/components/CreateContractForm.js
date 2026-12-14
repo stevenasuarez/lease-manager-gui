@@ -10,6 +10,7 @@ import {
     fetchContractDocument,
     downloadContractDocument,
 } from '../utils/contractDocument';
+import { API_URL } from '../config';
 
 function CreateContractForm() {
     const [formData, setFormData] = useState({
@@ -44,7 +45,7 @@ function CreateContractForm() {
     useEffect(() => {
         const fetchApartments = async () => {
             try {
-                const response = await fetch('http://localhost:8080/apartments/occupied/false');
+                const response = await fetch(`${API_URL}/apartments/occupied/false`);
                 if (!response.ok) {
                     throw new Error('Error al cargar los apartamentos');
                 }
@@ -105,7 +106,7 @@ function CreateContractForm() {
         };
     
         try {
-            const response = await fetch('http://localhost:8080/contracts', {
+            const response = await fetch(`${API_URL}/contracts`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
