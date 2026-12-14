@@ -14,14 +14,60 @@ label {
   color: #333;
 }
 
-/* ==== GRIDS ==== */
+/* ==== TARJETAS DE SECCIÓN ====
+   Las tres secciones (inquilino, apartamento, contrato) usan la misma
+   tarjeta, el mismo encabezado y la misma cuadrícula, para que todo
+   quede alineado. */
+
+.form-card {
+  background-color: #f8f9fa;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #6366f1;
+}
+
+.form-card-apartment {
+  border-left-color: #3f51b5;
+}
+
+.form-card-contract {
+  border-left-color: #00bfa5;
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.form-card-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.form-card-header h2 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0;
+  color: #2c2c2c;
+}
+
+.form-card-header p {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 4px 0 0;
+}
+
+/* ==== CUADRÍCULA: 3 columnas en pantalla ancha, 1 en celular ==== */
 
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem 1.5rem;
   width: 100%;
-  box-sizing: border-box;
 }
 
 .full-width {
@@ -34,32 +80,64 @@ label {
   }
 }
 
-/* ==== INPUT GROUP ==== */
+/* ==== CAMPOS ==== */
 
 .input-group {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  box-sizing: border-box;
+  min-width: 0;
 }
 
-.input-group input,
-.input-group select,
-.custom-datepicker {
-  padding: 0.75rem;
-  border: none;
+.create-contract-form .input-group label {
+  margin-bottom: 6px;
+}
+
+/* El DatePicker envuelve su campo en un div: que ocupe todo el ancho. */
+.input-group .react-datepicker-wrapper,
+.input-group .react-datepicker__input-container {
+  display: block;
+  width: 100%;
+}
+
+/* Todos los campos (texto, lista y fechas) con el mismo aspecto. */
+.create-contract-form .input-group input,
+.create-contract-form .input-group select {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #c5cae9;
   border-radius: 8px;
-  background-color: #eeeeee;
+  background-color: #ffffff;
+  color: #212121;
+  font-family: inherit;
   font-size: 1rem;
-  width: 100%;
-  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.input-group input:focus,
-.input-group select:focus {
-  outline: none;
-  background-color: #ffffff;
-  border: 1px solid #3f51b5;
+.create-contract-form .input-group input:hover,
+.create-contract-form .input-group select:hover {
+  border-color: #9fa8da;
+}
+
+.create-contract-form .input-group input:focus,
+.create-contract-form .input-group select:focus {
+  border-color: #1a237e;
+  box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.15);
+}
+
+.create-contract-form .input-group input::placeholder {
+  color: #9e9e9e;
+}
+
+/* Se ve en MAYÚSCULAS lo que se escribe; los ejemplos siguen normales. */
+.uppercase-input {
+  text-transform: uppercase;
+}
+
+.uppercase-input::placeholder {
+  text-transform: none;
 }
 
 /* ==== TEXTOS DE AYUDA ==== */
@@ -68,105 +146,6 @@ label {
   font-size: 0.75rem;
   color: #777;
   margin-top: 0.3rem;
-}
-
-/* ==== SECCIONES ==== */
-
-.tenant-section-card,
-.apartment-section-card,
-.contract-section {
-  background-color: #f8f9fa;
-  padding: 24px;
-  border-radius: 12px;
-  margin-bottom: 32px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #6366f1;
-}
-
-.apartment-section-card {
-  border-left-color: #3f51b5;
-}
-
-.contract-section {
-  border-left-color: #00bfa5;
-}
-
-/* ==== HEADERS DE SECCIÓN ==== */
-
-.tenant-section-header,
-.section-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.tenant-section-icon,
-.section-icon {
-  font-size: 1.5rem;
-  color: #6366f1;
-  margin-right: 10px;
-}
-
-.contract-section .section-icon {
-  color: #00bfa5;
-}
-
-.apartment-section-header h2,
-.section-header h2 {
-  font-size: 1.4rem;
-  font-weight: bold;
-  margin: 0;
-  color: #2c2c2c;
-}
-
-.tenant-section-subtitle,
-.apartment-section-subtitle,
-.section-header p {
-  font-size: 0.9rem;
-  color: #6c757d;
-  margin: 0;
-  margin-top: 4px;
-}
-
-/* ==== WRAPPERS PERSONALIZADOS ==== */
-
-.input-wrapper,
-.tenant-input-wrapper,
-.apartment-input-wrapper {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
-  min-width: 200px;
-}
-
-.tenant-input-group {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 15px;
-}
-
-/* ==== INPUTS PERSONALIZADOS ==== */
-
-.tenant-input-wrapper input,
-.apartment-input-wrapper select {
-  padding: 10px 12px;
-  font-size: 16px;
-  border: none;
-  border-bottom: 2px solid #ccc;
-  background-color: #fff;
-  transition: border-color 0.3s ease;
-  outline: none;
-  border-radius: 4px 4px 0 0;
-}
-
-.tenant-input-wrapper input:focus {
-  border-bottom-color: #6366f1;
-}
-
-.apartment-input-wrapper select:focus {
-  border: 1px solid #3f51b5;
-  background-color: #fff;
 }
 
 /* ==== FECHAS Y SELECTS ==== */

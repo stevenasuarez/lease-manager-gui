@@ -20,16 +20,16 @@ test('se pueden llenar todos los campos del formulario de contrato', async ({ pa
 
   // Campos de texto: [id del campo, valor que escribimos, valor que debe quedar]
   const campos = [
-    ['tenantName', 'Ana Gómez', 'Ana Gómez'],
+    ['tenantName', 'ana gómez', 'ANA GÓMEZ'], // la app lo pasa a MAYÚSCULAS
     ['tenantIdNumber', '1020304050', '1.020.304.050'], // la app agrega los puntos
-    ['tenantIdIssuePlace', 'Bogotá', 'Bogotá'],
+    ['tenantIdIssuePlace', 'bogotá', 'BOGOTÁ'],
     ['contractDurationInNumbers', '12', '12'],
-    ['rentalFee', 'NOVECIENTOS', 'NOVECIENTOS'],
+    ['rentalFee', 'novecientos', 'NOVECIENTOS'],
     ['rentalFeeNumber', '900000', '900.000'], // la app agrega los puntos
     ['payDayNumber', '5', '5'],
     ['payLimitDayNumber', '10', '10'],
-    ['accountType', 'AHORROS', 'AHORROS'],
-    ['bankName', 'BANCO DE BOGOTA', 'BANCO DE BOGOTA'],
+    ['accountType', 'ahorros', 'AHORROS'],
+    ['bankName', 'banco de bogota', 'BANCO DE BOGOTA'],
     ['accountName', '035489582', '035489582'],
     ['numberOfTenantsInNumbers', '2', '2'],
   ];
