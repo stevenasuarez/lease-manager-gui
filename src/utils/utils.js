@@ -18,3 +18,6 @@ export const toUpperCaseKeepingCursor = (input) => {
     }
     return upper;
 };
+
+// Deja solo los dígitos (0-9) de lo que se escribió o se pegó.
+export const onlyDigits = (value) => value.replace(/\D/g, '');

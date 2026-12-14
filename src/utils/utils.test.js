@@ -1,4 +1,4 @@
-import { formatNumberWithDots, toUpperCaseKeepingCursor } from './utils';
+import { formatNumberWithDots, onlyDigits, toUpperCaseKeepingCursor } from './utils';
 
 describe('formatNumberWithDots', () => {
   test('agrega puntos cada tres dígitos', () => {
@@ -31,5 +31,13 @@ describe('toUpperCaseKeepingCursor', () => {
     expect(input.value).toBe('ANXA');
     expect(input.selectionStart).toBe(3);
     input.remove();
+  });
+});
+
+describe('onlyDigits', () => {
+  test('borra letras, espacios y signos', () => {
+    expect(onlyDigits('12 meses')).toBe('12');
+    expect(onlyDigits('$900.000')).toBe('900000');
+    expect(onlyDigits('abc')).toBe('');
   });
 });

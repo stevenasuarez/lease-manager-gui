@@ -115,3 +115,25 @@ test('los campos de texto se guardan y se envían en MAYÚSCULAS', async () => {
     expect(body.bankName).toBe('BANCO DE BOGOTÁ');
     expect(body.rentalFee).toBe('NOVECIENTOS MIL PESOS');
 });
+
+test('los campos numéricos solo aceptan números', () => {
+    mockBackend();
+    render(
+        <MemoryRouter>
+            <CreateContractForm />
+        </MemoryRouter>
+    );
+    const escribir = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+    escribir('Duración contrato (En número)', '12 meses');
+    escribir('Canon en números', '$900.000 pesos');
+    escribir('Día de pago', 'día 5');
+    escribir('Día máximo de pago', '1o');
+    escribir('# Inquilinos', 'dos 2');
+
+    expect(screen.getByLabelText('Duración contrato (En número)')).toHaveValue('12');
+    expect(screen.getByLabelText('Canon en números')).toHaveValue('900.000');
+    expect(screen.getByLabelText('Día de pago')).toHaveValue('5');
+    expect(screen.getByLabelText('Día máximo de pago')).toHaveValue('1');
+    expect(screen.getByLabelText('# Inquilinos')).toHaveValue('2');
+});

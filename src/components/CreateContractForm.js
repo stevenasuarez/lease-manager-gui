@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './CreateContractForm.css';
-import { formatNumberWithDots, toUpperCaseKeepingCursor } from '../utils/utils';
+import { formatNumberWithDots, onlyDigits, toUpperCaseKeepingCursor } from '../utils/utils';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useNavigate } from 'react-router-dom';
@@ -183,6 +183,15 @@ function CreateContractForm() {
         },
     });
 
+    // Campos que solo aceptan números: se borra todo lo que no sea un dígito.
+    const numberField = (field, format = (value) => value) => ({
+        id: field,
+        type: 'text',
+        inputMode: 'numeric',
+        value: formData[field],
+        onChange: (e) => setFormData({ ...formData, [field]: format(onlyDigits(e.target.value)) }),
+    });
+
     return (
         <form className="create-contract-form" onSubmit={handleSubmit}>
             <section className="form-card form-card-tenant">
@@ -250,7 +259,7 @@ function CreateContractForm() {
                 <div className="grid-container">
                     <div className="input-group">
                         <label htmlFor="contractDurationInNumbers">Duración contrato (En número)</label>
-                        <input {...textField('contractDurationInNumbers')} placeholder="Ej: 12" />
+                        <input {...numberField('contractDurationInNumbers')} placeholder="Ej: 12" />
                     </div>
 
                     <div className="input-group">
@@ -283,17 +292,17 @@ function CreateContractForm() {
 
                     <div className="input-group">
                         <label htmlFor="rentalFeeNumber">Canon en números</label>
-                        <input {...textField('rentalFeeNumber', formatNumberWithDots)} placeholder="Ej: 900000" />
+                        <input {...numberField('rentalFeeNumber', formatNumberWithDots)} placeholder="Ej: 900000" />
                     </div>
 
                     <div className="input-group">
                         <label htmlFor="payDayNumber">Día de pago</label>
-                        <input {...textField('payDayNumber')} placeholder="Ej: 05" />
+                        <input {...numberField('payDayNumber')} placeholder="Ej: 05" />
                     </div>
 
                     <div className="input-group">
                         <label htmlFor="payLimitDayNumber">Día máximo de pago</label>
-                        <input {...textField('payLimitDayNumber')} placeholder="Ej: 10" />
+                        <input {...numberField('payLimitDayNumber')} placeholder="Ej: 10" />
                     </div>
 
                     <div className="input-group">
@@ -313,7 +322,7 @@ function CreateContractForm() {
 
                     <div className="input-group">
                         <label htmlFor="numberOfTenantsInNumbers"># Inquilinos</label>
-                        <input {...textField('numberOfTenantsInNumbers')} placeholder="Cantidad" />
+                        <input {...numberField('numberOfTenantsInNumbers')} placeholder="Cantidad" />
                     </div>
                 </div>
             </section>
