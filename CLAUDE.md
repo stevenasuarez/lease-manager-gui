@@ -9,7 +9,9 @@ The web UI for creating and managing lease contracts for tenants.
 
 - Frontend only: Create React App (React 18, react-router 6). UI text is in Spanish.
 - The backend is a separate service, not in this repo. It must be running on
-  `http://localhost:8080` (see `"proxy"` in `package.json`).
+  `http://localhost:8080`. That address is set once in `src/config.js`
+  (`API_URL`); to use another one, create `.env.local` with
+  `REACT_APP_API_URL=http://host:port` and restart `npm start`.
 
 ## Commands
 
@@ -60,5 +62,5 @@ git-ignored.
 - Only start work when asked. Do not refactor or "improve" beyond the task.
 - Never push to `main`, merge a PR, or run `npm run eject`.
 - Every PR or summary ends with clear steps for testing the change.
-- Backend URLs are hard-coded in components; if you add a new call, follow the
-  same pattern unless asked to centralize them.
+- Backend calls build their URL from `API_URL` in `src/config.js`
+  (e.g. ``fetch(`${API_URL}/details`)``); never hard-code the address again.

@@ -4,6 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import "./ContractDetails.css"
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
+import { API_URL } from '../config';
 
 export const monthToNumber = (month) => {
   const months = {
@@ -65,7 +66,7 @@ const ContractDetail = () => {
 
   const fetchContractDetail = async () => {
     try {
-      const response = await fetch(`http://localhost:8080/contractDetails/${id}`);
+      const response = await fetch(`${API_URL}/contractDetails/${id}`);
       const data = await response.json();
       setContractDetail(data);
       // Inicializa los estados de los campos editables
@@ -125,7 +126,7 @@ const ContractDetail = () => {
     };
 
     try {
-      const response = await fetch(`http://localhost:8080/contractUpdate/${id}`, {
+      const response = await fetch(`${API_URL}/contractUpdate/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
