@@ -1,4 +1,4 @@
-import { formatNumberWithDots, onlyDigits, toUpperCaseKeepingCursor } from './utils';
+import { formatNumberWithDots, onlyDigits, rentalFeeInWords, toUpperCaseKeepingCursor } from './utils';
 
 describe('formatNumberWithDots', () => {
   test('agrega puntos cada tres dígitos', () => {
@@ -39,5 +39,21 @@ describe('onlyDigits', () => {
     expect(onlyDigits('12 meses')).toBe('12');
     expect(onlyDigits('$900.000')).toBe('900000');
     expect(onlyDigits('abc')).toBe('');
+  });
+});
+
+describe('rentalFeeInWords', () => {
+  test.each([
+    ['NOVECIENTOS', 'NOVECIENTOS MIL PESOS'],
+    ['NOVECIENTOS MIL PESOS', 'NOVECIENTOS MIL PESOS'],
+    ['UN MILLON', 'UN MILLON DE PESOS'],
+    ['UN MILLON DE PESOS', 'UN MILLON DE PESOS'],
+    ['UN MILLON MIL PESOS', 'UN MILLON DE PESOS'],
+    ['DOS MILLONES', 'DOS MILLONES DE PESOS'],
+    ['UN MILLON DOSCIENTOS', 'UN MILLON DOSCIENTOS MIL PESOS'],
+    ['UN MILLON DOSCIENTOS MIL PESOS', 'UN MILLON DOSCIENTOS MIL PESOS'],
+    ['  OCHOCIENTOS   PESOS ', 'OCHOCIENTOS MIL PESOS'],
+  ])('"%s" se guarda como "%s"', (typed, saved) => {
+    expect(rentalFeeInWords(typed)).toBe(saved);
   });
 });

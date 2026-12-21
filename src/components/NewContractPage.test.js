@@ -179,3 +179,22 @@ test('muestra un error amable si el servidor está apagado', async () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent(DRAFT_ERRORS.SERVER_DOWN);
 });
+
+test('un canon de un millón de la IA se guarda como "UN MILLON DE PESOS"', async () => {
+    const millon = { ...ready, draft: { ...ready.draft, rentalFee: 'UN MILLON DE PESOS', rentalFeeNumber: '1.000.000' } };
+    mockBackend([ok(millon)]);
+    const fetchDraft = globalThis.fetch;
+    globalThis.fetch = jest.fn((url, options) =>
+        url.endsWith('/contracts') && options && options.method === 'POST'
+            ? Promise.resolve({ ok: true, headers: { get: () => null }, text: () => Promise.resolve('Contrato generado con éxito') })
+            : fetchDraft(url, options)
+    );
+    await openAndFill();
+    await waitFor(() => expect(screen.getByLabelText('Canon en letras (valor en miles de pesos)')).toHaveValue('UN MILLON DE PESOS'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Crear Contrato' }));
+
+    await screen.findByText(/Contrato generado con éxito/);
+    const post = globalThis.fetch.mock.calls.find(([url, o]) => url.endsWith('/contracts') && o && o.method === 'POST');
+    expect(JSON.parse(post[1].body).rentalFee).toBe('UN MILLON DE PESOS');
+});
