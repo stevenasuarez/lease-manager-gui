@@ -11,7 +11,7 @@ import {
     downloadContractDocument,
 } from '../utils/contractDocument';
 
-function CreateContractForm() {
+function CreateContractForm({ prefill = null }) {
     const [formData, setFormData] = useState({
         tenantName: '',
         tenantIdNumber: '',
@@ -57,6 +57,21 @@ function CreateContractForm() {
 
         fetchApartments();
     }, []);
+
+    // Nuevo (Crear desde mensaje): cuando llega un borrador de la IA, llena los
+    // campos que trae. Los demás se quedan como estaban. Sin borrador no hace nada.
+    useEffect(() => {
+        if (!prefill) {
+            return;
+        }
+        setFormData((current) => ({ ...current, ...prefill.fields }));
+        if (prefill.initialDate) {
+            setInitialDate(prefill.initialDate);
+        }
+        if (prefill.signingDate) {
+            setSigningDate(prefill.signingDate);
+        }
+    }, [prefill]);
 
     const navigate = useNavigate();
     const handleBackClick = () => {
