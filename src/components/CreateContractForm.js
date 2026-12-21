@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './CreateContractForm.css';
-import { formatNumberWithDots, onlyDigits, toUpperCaseKeepingCursor } from '../utils/utils';
+import { formatNumberWithDots, onlyDigits, rentalFeeInWords, toUpperCaseKeepingCursor } from '../utils/utils';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useNavigate } from 'react-router-dom';
@@ -11,7 +11,7 @@ import {
     downloadContractDocument,
 } from '../utils/contractDocument';
 
-function CreateContractForm() {
+function CreateContractForm({ prefill = null }) {
     const [formData, setFormData] = useState({
         tenantName: '',
         tenantIdNumber: '',
@@ -58,6 +58,21 @@ function CreateContractForm() {
         fetchApartments();
     }, []);
 
+    // Nuevo (Crear desde mensaje): cuando llega un borrador de la IA, llena los
+    // campos que trae. Los demás se quedan como estaban. Sin borrador no hace nada.
+    useEffect(() => {
+        if (!prefill) {
+            return;
+        }
+        setFormData((current) => ({ ...current, ...prefill.fields }));
+        if (prefill.initialDate) {
+            setInitialDate(prefill.initialDate);
+        }
+        if (prefill.signingDate) {
+            setSigningDate(prefill.signingDate);
+        }
+    }, [prefill]);
+
     const navigate = useNavigate();
     const handleBackClick = () => {
         navigate('/'); // Redirige a la página inicial
@@ -73,10 +88,8 @@ function CreateContractForm() {
             flatNumberOnly = formData.flatNumber.split(",")[0].split(":")[1].trim();
         }
     
-        let rentalFeeWithSuffix = formData.rentalFee.trim();
-        if (!rentalFeeWithSuffix.endsWith("MIL PESOS")) {
-            rentalFeeWithSuffix += " MIL PESOS";
-        }
+        // Un solo final correcto: "MIL PESOS", o "DE PESOS" después de MILLON/MILLONES.
+        const rentalFeeWithSuffix = rentalFeeInWords(formData.rentalFee);
     
         const contractData = {
             tenant: {
